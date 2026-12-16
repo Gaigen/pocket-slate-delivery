@@ -7,10 +7,34 @@ const words = {
   en: {
     board:'Board', mine:'My orders', claims:'Pickups', history:'History', server:'Server route', new:'New listing',
     empty_history:'Completed and cancelled listings will appear here.', completed:'Completed', cancelled:'Cancelled', closed_at:'Closed', counterpart:'Other player',
+    activity:'Activity', closed_listings:'Closed listings', empty_activity:'Purchases, sales and delivery updates will appear here.',
+    activity_sold:'Sold', activity_bought:'Bought', activity_delivered:'Delivered', activity_new:'New',
+    activity_completed:'Listing completed',
+    activity_receipt:'Open Bank receipt', activity_receipt_unavailable:'The Bank receipt is unavailable.',
+    activity_refund:'Refund', activity_older:'Older', activity_newer:'Newer', activity_read:'Mark all read',
     cancel_locked:'The courier has the parcel. The delivery is protected for 30 minutes from pickup.',
     cancel_unlock:'Cancellation available after',
     delivery:'Delivery', parcel_delivery:'Parcel delivery', buy:'Buying', sell:'Selling', all:'All', goods:'Cargo', wanted:'Wanted item',
     selling:'Item for sale', payment:'Payment', reward:'Courier reward', from:'Pickup', to:'Drop-off',
+    payment_method:'Payment method', reward_method:'Reward type', item_payment:'Item', coin_payment:'Bank coins', coin_price:'Price in coins',
+    coin_reward:'Courier reward in coins', bank_open_account:'Open an account in Bank to use coins.',
+    bulk_total:'Total wanted', bulk_unit_price:'Coins per item', bulk_remaining:'Still wanted', bulk_bought:'Already bought',
+    bulk_available:'You can sell', bulk_offer:'Quantity to sell', bulk_hold:'Total reserve',
+    bulk_unit_suffix:'coins per item', bulk_quantity:'Choose a quantity the order still needs and you can supply.',
+    bulk_price_limit:'Total cost must be between 0.01 and 1,000,000 coins.', bulk_filled_ok:'Sold. Bank credited your payment.',
+    bulk_sale_total:'Quantity for sale', bulk_sale_value:'Total at this price', bulk_stock:'In stock', bulk_sold:'Already sold',
+    bulk_buy_count:'Quantity to buy', bulk_bought_ok:'Purchased. Your items are in Pickups.', bulk_make_offer:'Offer items for the remaining stock',
+    claim_partial_ok:'Collected what fits. The rest is in Pickups.', claim_no_space:'Inventory full',
+    pickup_unavailable:'The pickup could not be saved. Try again.',
+    coin_buy_hold:'Bank pays each seller for the items they supply.',
+    coin_delivery_hold:'The cargo and reward are reserved. Bank pays the courier after drop-off.',
+    coin_cancel_buy:'Cancel this listing and return the reserved coins to Bank?',
+    coin_cancel_delivery:'Cancel this delivery and return the reserved coins to Bank and the cargo to Pickups?',
+    deliver_coins_ok:'Delivered. Bank credited your courier reward.', sold_coins_ok:'Sold. Bank credited your payment.',
+    cancel_coins_ok:'Listing cancelled. Reserved coins were returned to Bank.',
+    bank_item_returned:'Bank could not credit the payment. Your item was returned to Pickups.',
+    bank_account:'Both players need a Bank account.', bank_funds:'You do not have enough coins in Bank.',
+    bank_limit:'The seller’s Bank account cannot receive this amount.', bank_unavailable:'Bank is unavailable on this server.',
     here:'Use my position', coordinates:'X · Y · Z', note:'Description (optional)',
     select:'Choose from inventory', choose:'Choose item', search:'Item or mod name', modded:'Modded',
     no_items:'No items found.', select_item:'Choose both items before publishing.', empty:'No listings yet.',
@@ -54,10 +78,34 @@ const words = {
   ru: {
     board:'Лента', mine:'Мои заказы', claims:'Выдача', history:'История', server:'Заказ сервера', new:'Новое объявление',
     empty_history:'Здесь появятся завершённые и отменённые объявления.', completed:'Завершён', cancelled:'Отменён', closed_at:'Закрыт', counterpart:'Второй игрок',
+    activity:'События', closed_listings:'Закрытые объявления', empty_activity:'Здесь появятся покупки, продажи и события доставки.',
+    activity_sold:'Продажа', activity_bought:'Покупка', activity_delivered:'Доставлено', activity_new:'Новое',
+    activity_completed:'Объявление завершено',
+    activity_receipt:'Чек в банке', activity_receipt_unavailable:'Банковский чек недоступен.',
+    activity_refund:'Возврат', activity_older:'Старее', activity_newer:'Новее', activity_read:'Отметить всё прочитанным',
     cancel_locked:'Посылка у курьера. Отмена заблокирована на 30 минут с момента выдачи.',
     cancel_unlock:'Отмена доступна после',
     delivery:'Доставка', parcel_delivery:'Доставка посылки', buy:'Куплю', sell:'Продам', all:'Все', goods:'Груз', wanted:'Искомый предмет',
     selling:'Предмет на продажу', payment:'Оплата', reward:'Награда курьеру', from:'Откуда забрать', to:'Куда отнести',
+    payment_method:'Способ оплаты', reward_method:'Вид награды', item_payment:'Предмет', coin_payment:'Монеты банка', coin_price:'Цена в монетах',
+    coin_reward:'Награда курьеру в монетах', bank_open_account:'Открой счёт в банке, чтобы использовать монеты.',
+    bulk_total:'Всего нужно', bulk_unit_price:'Монет за предмет', bulk_remaining:'Ещё нужно', bulk_bought:'Уже куплено',
+    bulk_available:'Можешь продать', bulk_offer:'Количество для продажи', bulk_hold:'Всего в резерве',
+    bulk_unit_suffix:'монет за предмет', bulk_quantity:'Укажи количество, которое ещё нужно и есть у тебя.',
+    bulk_price_limit:'Общая стоимость должна быть от 0,01 до 1 000 000 монет.', bulk_filled_ok:'Предметы проданы. Банк зачислил оплату.',
+    bulk_sale_total:'Количество на продажу', bulk_sale_value:'Стоимость всей партии', bulk_stock:'В наличии', bulk_sold:'Уже продано',
+    bulk_buy_count:'Количество для покупки', bulk_bought_ok:'Покупка завершена. Предметы в выдаче.', bulk_make_offer:'Предложить предметы за весь остаток',
+    claim_partial_ok:'Забрано столько, сколько помещается. Остальное в выдаче.', claim_no_space:'Инвентарь заполнен',
+    pickup_unavailable:'Выдачу не удалось сохранить. Попробуй ещё раз.',
+    coin_buy_hold:'Банк платит каждому продавцу за сданное количество.',
+    coin_delivery_hold:'Груз и награда резервируются. Банк платит курьеру после сдачи посылки.',
+    coin_cancel_buy:'Отменить объявление и вернуть зарезервированные монеты на счёт?',
+    coin_cancel_delivery:'Отменить доставку, вернуть монеты на счёт, а груз в выдачу?',
+    deliver_coins_ok:'Посылка сдана. Банк зачислил награду.', sold_coins_ok:'Предмет продан. Банк зачислил оплату.',
+    cancel_coins_ok:'Объявление отменено. Банк вернул зарезервированные монеты.',
+    bank_item_returned:'Банк не смог зачислить оплату. Предмет вернулся в выдачу.',
+    bank_account:'Оба игрока должны иметь счёт в банке.', bank_funds:'На счёте не хватает монет.',
+    bank_limit:'Счёт продавца не может принять эту сумму.', bank_unavailable:'Банк недоступен на сервере.',
     here:'Моя позиция', coordinates:'X · Y · Z', note:'Описание (необязательно)',
     select:'Выбрать из инвентаря', choose:'Выбрать предмет', search:'Название предмета или мода', modded:'Модовые',
     no_items:'Предметы не найдены.', select_item:'Выбери оба предмета перед публикацией.', empty:'Пока нет объявлений.',
@@ -116,6 +164,10 @@ let pending;
 let openChoice;
 let choiceId = 0;
 let courierDetail;
+let historyMode = 'activity';
+let activityBefore = 0;
+const activityPrevious = [];
+let selectedActivity;
 
 const line = (tag, value, className = '') => {
   const element = document.createElement(tag);
@@ -131,6 +183,11 @@ const control = (label, run, className = '') => {
 };
 const w = key => boardWords[key] ?? key;
 const itemLabel = item => `${item.count} × ${item.name}`;
+const localeNumber = value => value.toLocaleString(boardWords === words.ru ? 'ru' : 'en', { maximumFractionDigits:2 });
+const goodsLabel = order => order.bulkQuantity ? `${localeNumber(order.bulkQuantity)} × ${order.goods.name}` : itemLabel(order.goods);
+const paymentLabel = order => order.payment ? itemLabel(order.payment) :
+  order.bulkQuantity ? `${localeNumber(order.unitPriceUnits / 100)} ${w('bulk_unit_suffix')}` :
+    `${localeNumber(order.coinPrice)} · ${w('coin_payment')}`;
 
 function configureBoard(config) {
   if (boardConfig?.lang === config.lang && boardConfig?.boardAvailable === config.boardAvailable) {
@@ -172,7 +229,7 @@ function boardBack() {
   if (openChoice) { openChoice.close(); return true }
   if (offerDraft) { offerDraft = false; renderBoard(); return true }
   if (!boardConfig?.boardAvailable || boardMode === 'board') return false;
-  navigate(boardMode === 'detail' || boardMode === 'new' ? returnTab : 'board');
+  navigate(boardMode === 'activity-detail' ? 'history' : boardMode === 'detail' || boardMode === 'new' ? returnTab : 'board');
   return true;
 }
 
@@ -187,14 +244,14 @@ function notice(value) {
 
 function refreshBoard() {
   if (!boardOpen || boardMode === 'admin' || pending) return;
-  parent.slateDeliveryBoard(window, { op:'view' });
+  parent.slateDeliveryBoard(window, { op:'view', beforeActivity:activityBefore });
 }
 
 setInterval(refreshBoard, 2200);
 
 function submitBoard(op, fields) {
   if (pending) return;
-  const next = { op, sequence:++sequence, ...fields };
+  const next = { op, sequence:++sequence, beforeActivity:activityBefore, ...fields };
   pending = next;
   notice('');
   parent.slateDeliveryBoard(window, next).then(reply => {
@@ -220,9 +277,13 @@ window.slateDeliveryBoardUpdate = next => {
       return;
     }
     if (status === 'create' || status === 'offer') navigate('mine');
-    else if (['traded', 'deliver', 'cancel', 'accept_offer', 'withdraw_offer'].includes(status)) navigate('claims');
+    else if (['traded', 'bulk_bought', 'deliver', 'cancel', 'accept_offer', 'withdraw_offer'].includes(status)) navigate('claims');
+    else if (['sold_coins', 'deliver_coins', 'cancel_coins'].includes(status)) navigate('history');
+    else if (status === 'bulk_filled') navigate('board');
     else if (status === 'abandon') navigate('board');
     else {
+      if (op === 'create' && status === 'gone') draftId = newId();
+      if (op === 'view' && boardMode === 'history') boardPage.scrollTop = 0;
       const message = status === 'carrying' && op === 'pickup' ? w('carrying_error') : w(status);
       if (refreshCourierDetail(['accept', 'pickup'].includes(status) ? '' : message)) return;
       if (boardMode !== 'new' && !offerDraft) renderBoard();
@@ -233,7 +294,8 @@ window.slateDeliveryBoardUpdate = next => {
   }
   if (boardMode === 'new' || boardMode === 'admin' || confirmation || offerDraft || inspection.open) return;
   if (refreshCourierDetail()) return;
-  if (!old || JSON.stringify([old.orders, old.claims, old.archive]) !== JSON.stringify([next.orders, next.claims, next.archive])) renderBoard();
+  const content = data => [data.orders, data.claims, data.archive, data.activity, data.activityCount];
+  if (!old || JSON.stringify(content(old)) !== JSON.stringify(content(next))) renderBoard();
 };
 
 function renderBoard() {
@@ -244,7 +306,7 @@ function renderBoard() {
   footer.hidden = !admin || !current?.action;
   boardTabs.hidden = !tabs;
   boardPage.hidden = admin;
-  boardPage.classList.toggle('board-detail', boardMode === 'detail');
+  boardPage.classList.toggle('board-detail', ['detail', 'activity-detail'].includes(boardMode));
   boardFooter.hidden = admin;
   serverRoute.hidden = !tabs;
   find('#title').textContent = boardMode === 'new' ? w('new') : boardConfig?.title || '';
@@ -255,8 +317,18 @@ function renderBoard() {
   boardFooter.replaceChildren();
   if (tabs) {
     for (const tab of ['board', 'mine', 'history', 'claims']) {
-      const count = tab === 'claims' ? boardData?.claims.length : 0;
-      const button = control(count ? `${w(tab)} · ${count}` : w(tab), () => navigate(tab));
+      const count = tab === 'claims' ? boardData?.claims.length : tab === 'history' ? boardData?.activityCount : 0;
+      const button = control(count ? `${w(tab)} · ${count > 99 ? '99+' : count}` : w(tab), () => {
+        if (tab === 'history' && boardMode !== 'history') {
+          historyMode = 'activity';
+          if (activityBefore) {
+            activityBefore = 0;
+            activityPrevious.length = 0;
+          }
+        }
+        navigate(tab);
+      });
+      if (count > 99) button.setAttribute('aria-label', `${w(tab)} · ${count}`);
       button.setAttribute('aria-pressed', String(boardMode === tab));
       boardTabs.append(button);
     }
@@ -264,6 +336,7 @@ function renderBoard() {
   if (boardMode === 'new') renderForm();
   else if (!boardData) boardPage.append(line('p', w('loading'), 'board-empty'));
   else if (boardMode === 'detail') renderDetail();
+  else if (boardMode === 'activity-detail') renderActivityDetail();
   else if (boardMode === 'claims') renderClaims();
   else if (boardMode === 'history') renderHistory();
   else renderListings();
@@ -305,8 +378,9 @@ function renderListings() {
   if (!list.length) boardPage.append(line('p', w(mine ? 'empty_mine' : 'empty'), 'board-empty'));
   for (const order of list) {
     const card = control('', () => showOrder(order), `board-card ${order.kind}`);
-    card.append(line('small', w(order.kind), 'board-type'), line('strong', itemLabel(order.goods)),
-      line('span', itemLabel(order.payment), 'board-muted'));
+    card.append(line('small', w(order.kind), 'board-type'), line('strong', goodsLabel(order)),
+      line('span', paymentLabel(order), 'board-muted'));
+    if (order.bulkQuantity) card.append(line('span', `${w(order.kind === 'sell' ? 'bulk_stock' : 'bulk_remaining')} · ${localeNumber(order.remaining)}`, 'board-muted'));
     if (order.note) card.append(line('span', order.note, 'board-note'));
     if (mine && order.assigned) card.append(line('small', w(order.next === 'deliver' ? 'carrying' : 'assigned'), 'board-type'));
     if (mine && offerCount(order)) card.append(line('small', `${w('offers')} · ${offerCount(order)}`, 'board-type'));
@@ -330,11 +404,17 @@ function newId() {
 
 function renderClaims() {
   if (!boardData.claims.length) boardPage.append(line('p', w('empty_claims'), 'board-empty'));
-  for (const item of boardData.claims) {
-    const row = line('div', '', 'board-claim');
-    row.append(line('strong', itemLabel(item)), control(w('claim'), () => submitBoard('claim', { id:item.id }), 'board-secondary'));
-    boardPage.append(row);
-  }
+  for (const item of boardData.claims) boardPage.append(claimRow(item));
+}
+
+function claimRow(item) {
+  const row = line('div', '', 'board-claim');
+  const fits = item.fits ?? item.count;
+  const label = fits === 0 ? w('claim_no_space') : fits < item.count ? `${w('claim')} ${localeNumber(fits)}` : w('claim');
+  const collect = control(label, () => submitBoard('claim', { id:item.id }), 'board-secondary');
+  collect.disabled = fits === 0;
+  row.append(line('strong', itemLabel(item)), collect);
+  return row;
 }
 
 function dateLabel(time, options) {
@@ -343,15 +423,95 @@ function dateLabel(time, options) {
 }
 
 function renderHistory() {
+  const tabs = line('div', '', 'board-filters');
+  for (const mode of ['activity', 'closed_listings']) {
+    const button = control(w(mode), () => { historyMode = mode; boardPage.scrollTop = 0; renderBoard(); });
+    button.setAttribute('aria-pressed', String(historyMode === mode));
+    tabs.append(button);
+  }
+  boardPage.append(tabs);
+  if (historyMode === 'activity') {
+    renderActivity();
+    return;
+  }
   const archive = boardData.archive ?? [];
   if (!archive.length) boardPage.append(line('p', w('empty_history'), 'board-empty'));
   for (const order of archive) {
     const card = control('', () => showOrder(order), `board-card ${order.kind}`);
     const date = dateLabel(order.closedAt, { dateStyle:'short' });
-    card.append(line('small', `${w(order.kind)} · ${w(order.outcome)}`, 'board-type'), line('strong', itemLabel(order.goods)),
-      line('span', `${itemLabel(order.payment)} · ${date}`, 'board-muted'));
+    card.append(line('small', `${w(order.kind)} · ${w(order.outcome)}`, 'board-type'), line('strong', goodsLabel(order)),
+      line('span', `${paymentLabel(order)} · ${date}`, 'board-muted'));
     if (order.note) card.append(line('span', order.note, 'board-note'));
     boardPage.append(card);
+  }
+}
+
+function activityLabel(entry) {
+  if (entry.cancelled) return w('cancelled');
+  if (entry.kind === 'delivery') return w('activity_delivered');
+  return w((entry.kind === 'sell') === entry.mine ? 'activity_sold' : 'activity_bought');
+}
+
+const activityItem = entry => `${localeNumber(entry.quantity)} × ${entry.item.name}`;
+const activityOther = entry => entry.mine ? entry.other : entry.author;
+const activityPayment = entry => entry.coinUnits > 0 && (!entry.cancelled || entry.mine)
+  ? `${localeNumber(entry.coinUnits / 100)} ${w('coin_payment')}` : entry.payment ? itemLabel(entry.payment) : '';
+const activityDate = entry => dateLabel(entry.time, { dateStyle:'short', timeStyle:'short' });
+
+function renderActivity() {
+  if (boardData.activityCount > 0 && boardData.activityNewest > 0) {
+    const controls = line('div', '', 'board-filters');
+    controls.append(control(w('activity_read'), () => submitBoard('read_activity', { through:boardData.activityNewest })));
+    boardPage.append(controls);
+  }
+  const entries = boardData.activity ?? [];
+  if (!entries.length) boardPage.append(line('p', w('empty_activity'), 'board-empty'));
+  for (const entry of entries) {
+    const card = control('', () => { selectedActivity = entry.id; navigate('activity-detail'); }, `board-card ${entry.kind}`);
+    const type = [activityLabel(entry), entry.unread && w('activity_new')].filter(Boolean).join(' · ');
+    card.append(line('small', type, 'board-type'));
+    if (entry.title) card.append(line('strong', entry.title));
+    card.append(line(entry.title ? 'span' : 'strong', [activityItem(entry), activityPayment(entry)].filter(Boolean).join(' · ')));
+    card.append(line('span', [activityOther(entry), activityDate(entry)].filter(Boolean).join(' · '), 'board-muted'));
+    boardPage.append(card);
+  }
+  if (activityPrevious.length || boardData.activityBeforeNext) {
+    const pages = line('div', '', 'board-filters');
+    if (activityPrevious.length) pages.append(control(w('activity_newer'), () => {
+      if (pending) return;
+      activityBefore = activityPrevious.pop();
+      submitBoard('view', {});
+    }));
+    if (boardData.activityBeforeNext) pages.append(control(w('activity_older'), () => {
+      if (pending) return;
+      activityPrevious.push(activityBefore);
+      activityBefore = boardData.activityBeforeNext;
+      submitBoard('view', {});
+    }));
+    boardPage.append(pages);
+  }
+}
+
+function renderActivityDetail() {
+  const entry = boardData.activity?.find(row => row.id === selectedActivity);
+  if (!entry) {
+    boardPage.append(line('p', w('gone'), 'board-empty'));
+    return;
+  }
+  boardPage.append(line('h2', entry.title || activityLabel(entry), 'board-activity-heading'));
+  if (entry.title) boardPage.append(line('p', activityLabel(entry), 'board-muted'));
+  const date = [activityDate(entry), entry.closed && !entry.cancelled && w('activity_completed')].filter(Boolean).join(' · ');
+  boardPage.append(line('p', date, 'board-muted'), pair(w(entry.kind === 'delivery' ? 'goods' : 'item_payment'), activityItem(entry)));
+  if (activityOther(entry)) boardPage.append(pair(w('counterpart'), activityOther(entry)));
+  if (activityPayment(entry)) boardPage.append(pair(w(entry.cancelled && entry.coinUnits ? 'activity_refund' : 'payment'), activityPayment(entry)));
+  if (entry.pickups.length) {
+    boardPage.append(line('h3', w('claims')));
+    for (const item of entry.pickups) boardPage.append(claimRow(item));
+  }
+  if (entry.receipt && typeof parent.slateBankOpenDeliveryReceipt === 'function') {
+    boardFooter.append(control(w('activity_receipt'), () => {
+      if (!parent.slateDeliveryOpenReceipt(window, entry.receipt)) notice(w('activity_receipt_unavailable'));
+    }, 'board-primary'));
   }
 }
 
@@ -399,10 +559,10 @@ function refreshCourierDetail(message) {
   return true;
 }
 
-function itemPair(label, item, id, type) {
+function itemPair(label, item, id, type, display = itemLabel(item)) {
   const row = line('div', '', 'board-item');
   const summary = line('div', '', 'board-item-summary');
-  summary.append(line('span', label, 'board-muted'), line('strong', itemLabel(item)));
+  summary.append(line('span', label, 'board-muted'), line('strong', display));
   const button = control(w('inspect'), () => inspectItem(id, type), 'board-secondary inspect-item');
   button.setAttribute('aria-label', `${w('inspect')}: ${item.name}`);
   row.append(summary, button);
@@ -432,8 +592,14 @@ function renderDetail() {
     if (order.mine && order.counterpart) boardPage.append(pair(w('counterpart'), order.counterpart));
   }
   const items = line('div', '', 'board-detail-items');
-  items.append(itemPair(w(order.kind === 'delivery' ? 'goods' : order.kind === 'buy' ? 'wanted' : 'selling'), order.goods, order.id, 'goods'),
-    itemPair(w(order.kind === 'delivery' ? 'reward' : 'payment'), order.payment, order.id, 'payment'));
+  items.append(itemPair(w(order.kind === 'delivery' ? 'goods' : order.kind === 'buy' ? 'wanted' : 'selling'), order.goods, order.id, 'goods', goodsLabel(order)),
+    !order.payment ? pair(w(order.kind === 'delivery' ? 'reward' : 'payment'), paymentLabel(order)) :
+      itemPair(w(order.kind === 'delivery' ? 'reward' : 'payment'), order.payment, order.id, 'payment'));
+  if (order.bulkQuantity) {
+    const quantityLabel = order.kind === 'sell' ? (order.outcome ? 'bulk_sold' : 'bulk_stock') :
+      (order.outcome ? 'bulk_bought' : 'bulk_remaining');
+    items.append(pair(w(quantityLabel), localeNumber(order.outcome ? order.bulkQuantity - order.remaining : order.remaining)));
+  }
   boardPage.append(items);
   const stops = {};
   if (order.from && order.to) {
@@ -450,11 +616,20 @@ function renderDetail() {
     boardPage.append(route);
   }
   if (order.outcome) return;
-  const act = (op, id = order.id) => submitBoard(op, { id });
-  const review = (op, label, id = order.id) => { confirmation = { op, label, id }; renderBoard() };
+  const act = (op, id = order.id, fields = {}) => submitBoard(op, { id, ...fields });
+  const review = (op, label, id = order.id, fields = {}) => {
+    notice('');
+    confirmation = { op, label, id, fields };
+    renderBoard();
+  };
+  const offer = () => {
+    offerDraft = true;
+    renderBoard();
+    boardPage.querySelector('form')?.scrollIntoView({ block:'nearest' });
+  };
   if (confirmation) {
     boardFooter.append(line('p', confirmation.label, 'board-muted'),
-      control(w('confirm'), () => { const { op, id } = confirmation; confirmation = null; act(op, id) }, 'board-primary'),
+      control(w('confirm'), () => { const { op, id, fields } = confirmation; confirmation = null; act(op, id, fields) }, 'board-primary'),
       control(w('keep'), () => { confirmation = null; renderBoard() }, 'board-secondary'));
     return;
   }
@@ -491,7 +666,8 @@ function renderDetail() {
       const date = dateLabel(order.cancelAfter, { timeStyle:'short' });
       boardFooter.append(line('p', `${w('cancel_unlock')} ${date}`, 'board-muted'));
     }
-    const cancel = control(w('cancel'), () => review('cancel', w('cancel_confirm')), 'board-secondary');
+    const cancelKey = (order.coinPrice || order.bulkQuantity) && order.kind !== 'sell' ? `coin_cancel_${order.kind}` : 'cancel_confirm';
+    const cancel = control(w('cancel'), () => review('cancel', w(cancelKey)), 'board-secondary');
     cancel.disabled = Boolean(order.cancelAfter);
     boardFooter.append(cancel);
   }
@@ -505,14 +681,31 @@ function renderDetail() {
     courierDetail = { id:order.id, stops, hint, action:button, abandon, meta };
     boardFooter.append(meta, button);
     refreshCourierDetail();
+  } else if (order.bulkQuantity) {
+    const sale = order.kind === 'sell';
+    const count = quantity();
+    count.name = 'fillQuantity';
+    count.max = order.available;
+    const price = line('p', '', 'board-muted');
+    const confirmTrade = control(w(sale ? 'accept_sell' : 'accept_buy'), () => {
+      if (!count.checkValidity()) return count.reportValidity();
+      const quantity = count.valueAsNumber;
+      review('accept', `${localeNumber(quantity)} × ${order.goods.name} · ${localeNumber(quantity * order.unitPriceUnits / 100)} ${w('coin_payment')}`,
+        order.id, { quantity, fillId:newId() });
+    }, 'board-primary');
+    const preview = () => {
+      confirmTrade.disabled = !count.checkValidity();
+      price.textContent = confirmTrade.disabled ? `${w(sale ? 'bulk_stock' : 'bulk_available')} · ${localeNumber(order.available)}` :
+        `${w('payment')} · ${localeNumber(count.valueAsNumber * order.unitPriceUnits / 100)} ${w('coin_payment')}`;
+    };
+    count.addEventListener('input', preview);
+    preview();
+    boardFooter.append(field(w(sale ? 'bulk_buy_count' : 'bulk_offer'), count), price, confirmTrade);
+    if (sale && !offerCount(order)) boardFooter.append(control(w('bulk_make_offer'), offer, 'board-secondary'));
   } else {
     const label = w(`accept_${order.kind}`);
-    boardFooter.append(control(label, () => review('accept', `${label} · ${itemLabel(order.goods)} / ${itemLabel(order.payment)}`), 'board-primary'));
-    if (order.kind === 'sell' && !offerCount(order)) boardFooter.append(control(w('make_offer'), () => {
-      offerDraft = true;
-      renderBoard();
-      boardPage.querySelector('form')?.scrollIntoView({ block:'nearest' });
-    }, 'board-secondary'));
+    boardFooter.append(control(label, () => review('accept', `${label} · ${itemLabel(order.goods)} / ${paymentLabel(order)}`), 'board-primary'));
+    if (order.kind === 'sell' && !offerCount(order)) boardFooter.append(control(w('make_offer'), offer, 'board-secondary'));
   }
 }
 
@@ -642,7 +835,7 @@ function quantity() {
   return input;
 }
 
-function itemField(label, escrow) {
+function itemField(label, escrow, picked = () => {}) {
   const block = line('fieldset', '', 'board-fieldset');
   block.append(line('legend', label));
   const count = quantity();
@@ -653,14 +846,16 @@ function itemField(label, escrow) {
       choose.replaceChildren(itemTile(item, escrow));
       count.max = escrow ? Math.min(item.count, item.max) : item.max;
       if (count.valueAsNumber > Number(count.max)) count.value = count.max;
+      picked(item);
     });
   }, 'choose-item');
   choose.setAttribute('aria-label', label);
-  block.append(choose, field(w('count'), count));
-  return { block, value: () => {
+  const countField = field(w('count'), count);
+  block.append(choose, countField);
+  return { block, setBulk: bulk => { countField.hidden = count.disabled = bulk; }, value: () => {
     if (!chosen) return null;
     const identity = escrow ? { slot:chosen.slot, fingerprint:chosen.fingerprint } : { item:chosen.item };
-    return { ...identity, count:count.valueAsNumber };
+    return { ...identity, count:count.disabled ? 1 : count.valueAsNumber };
   } };
 }
 
@@ -857,24 +1052,99 @@ function renderForm() {
   let read;
   const updateTerms = () => {
     const type = kind.value();
-    const goods = itemField(w(type === 'buy' ? 'wanted' : type === 'sell' ? 'selling' : 'goods'), type !== 'buy');
+    const sale = type === 'sell';
+    const courier = type === 'delivery';
+    let method, price, bulkCount;
+    let updateTotal = () => {};
+    const goods = itemField(w(type === 'buy' ? 'wanted' : sale ? 'selling' : 'goods'), type !== 'buy', item => {
+      if (!sale || !bulkCount) return;
+      bulkCount.max = item.matchingCount ?? item.count;
+      if (bulkCount.valueAsNumber > Number(bulkCount.max)) bulkCount.value = bulkCount.max;
+      updateTotal();
+    });
     const payment = itemField(w(type === 'delivery' ? 'reward' : 'payment'), type !== 'sell');
-    terms.replaceChildren(goods.block, payment.block);
+    const termsHint = line('p', '', 'board-muted');
+    const standardHint = line('p', w('standard'), 'board-muted');
+    const explain = coins => {
+      standardHint.hidden = type === 'delivery' || (type === 'sell' && coins);
+      if (coins && !boardData.bankAccount) termsHint.textContent = w('bank_open_account');
+      else if (coins && type !== 'sell') termsHint.textContent = w(type === 'buy' ? 'coin_buy_hold' : 'coin_delivery_hold');
+      else termsHint.textContent = w(type === 'delivery' ? 'both' : 'escrow');
+    };
+    terms.replaceChildren(goods.block);
+    if (boardData.bankAvailable) {
+      price = document.createElement('input');
+      price.type = 'number';
+      price.name = courier ? 'coinPrice' : 'unitPrice';
+      price.min = courier ? '1' : '.01';
+      price.max = '1000000';
+      price.step = courier ? '1' : '.01';
+      price.required = true;
+      const coinField = field(w(courier ? 'coin_reward' : 'bulk_unit_price'), price);
+      const bulkFields = line('div', '', 'board-terms');
+      const reserve = line('p', '', 'board-muted');
+      if (!courier) {
+        bulkCount = quantity();
+        bulkCount.name = 'bulkQuantity';
+        bulkCount.max = sale ? '1' : '100000000';
+        updateTotal = () => {
+          const units = Math.round(price.valueAsNumber * 100) * bulkCount.valueAsNumber;
+          reserve.textContent = Number.isFinite(units) && units > 0 ? `${w(sale ? 'bulk_sale_value' : 'bulk_hold')} · ${localeNumber(units / 100)} ${w('coin_payment')}` : '';
+        };
+        bulkCount.addEventListener('input', updateTotal);
+        price.addEventListener('input', updateTotal);
+        bulkFields.append(field(w(sale ? 'bulk_sale_total' : 'bulk_total'), bulkCount));
+      }
+      const setPayment = () => {
+        const coins = method.value() === 'coins';
+        payment.block.hidden = coins;
+        coinField.hidden = !coins;
+        price.disabled = !coins;
+        if (bulkCount) {
+          bulkCount.disabled = !coins;
+          bulkFields.hidden = reserve.hidden = !coins;
+          goods.setBulk(coins);
+        }
+        for (const input of payment.block.querySelectorAll('input')) input.disabled = coins;
+        explain(coins);
+      };
+      const label = w(type === 'delivery' ? 'reward_method' : 'payment_method');
+      method = choiceField(label, [
+        { value:'item', label:w('item_payment') }, { value:'coins', label:w('coin_payment') },
+      ], 'item', setPayment);
+      terms.append(line('span', label, 'board-muted'), method.block, payment.block);
+      if (bulkCount) terms.append(bulkFields);
+      terms.append(coinField);
+      if (bulkCount) terms.append(reserve);
+      setPayment();
+    } else {
+      terms.append(payment.block);
+      explain(false);
+    }
     let from, to;
     if (type === 'delivery') {
       from = stopField(w('from'), boardData.position);
       to = stopField(w('to'));
       terms.append(from.block, to.block);
-    } else terms.append(line('p', w('standard'), 'board-muted'));
-    terms.append(line('p', w(type === 'delivery' ? 'both' : 'escrow'), 'board-muted'));
-    read = () => ({ id:draftId, kind:type.toUpperCase(), goods:goods.value(), payment:payment.value(),
-      note:note.value.trim(), ...(from ? { from:from.value(), to:to.value() } : {}) });
+    }
+    terms.append(standardHint, termsHint);
+    read = () => {
+      const coins = method?.value() === 'coins';
+      const paymentTerms = !coins ? { payment:payment.value() } : bulkCount ?
+        { bulkQuantity:bulkCount.valueAsNumber, unitPriceUnits:Math.round(price.valueAsNumber * 100) } :
+        { coinPrice:price.valueAsNumber };
+      return { id:draftId, kind:type.toUpperCase(), goods:goods.value(), ...paymentTerms, note:note.value.trim(),
+        ...(from ? { from:from.value(), to:to.value() } : {}) };
+    };
   };
   form.append(kind.block, note, terms);
   form.addEventListener('submit', event => {
     event.preventDefault();
     const listing = read();
-    if (!listing.goods || !listing.payment) notice(w('select_item'));
+    const coins = listing.coinPrice > 0 || listing.unitPriceUnits > 0;
+    if (coins && !boardData.bankAccount) notice(w('bank_open_account'));
+    else if (listing.unitPriceUnits * listing.bulkQuantity > 100000000) notice(w('bulk_price_limit'));
+    else if (!listing.goods || (!listing.payment && !coins)) notice(w('select_item'));
     else submitBoard('create', listing);
   });
   updateTerms();

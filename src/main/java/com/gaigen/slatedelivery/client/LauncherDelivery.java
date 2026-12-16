@@ -106,13 +106,14 @@ public final class LauncherDelivery {
         try {
             var board = JsonParser.parseString(message).getAsJsonObject();
             if (board.has("offerCount")) session.send("slate-delivery-offers", board.get("offerCount"));
+            if (board.has("activityCount")) session.send("slate-delivery-activity-count", board.get("activityCount"));
             if (!session.open || !board.has("orders")) return;
             for (String section : new String[]{"orders", "archive"}) {
                 if (!board.has(section)) continue;
                 for (var order : board.getAsJsonArray(section)) {
                     var row = order.getAsJsonObject();
                     localizeItem(row.getAsJsonObject("goods"));
-                    localizeItem(row.getAsJsonObject("payment"));
+                    if (row.has("payment")) localizeItem(row.getAsJsonObject("payment"));
                     if (row.has("offers")) {
                         for (var offer : row.getAsJsonArray("offers")) localizeItem(offer.getAsJsonObject().getAsJsonObject("payment"));
                     }
@@ -120,6 +121,14 @@ public final class LauncherDelivery {
             }
             for (var entry : board.getAsJsonArray("inventory")) localizeItem(entry.getAsJsonObject());
             for (var entry : board.getAsJsonArray("claims")) localizeItem(entry.getAsJsonObject());
+            if (board.has("activity")) {
+                for (var entry : board.getAsJsonArray("activity")) {
+                    var row = entry.getAsJsonObject();
+                    localizeItem(row.getAsJsonObject("item"));
+                    if (row.has("payment")) localizeItem(row.getAsJsonObject("payment"));
+                    for (var pickup : row.getAsJsonArray("pickups")) localizeItem(pickup.getAsJsonObject());
+                }
+            }
             session.inventory = board.getAsJsonArray("inventory");
             session.send("slate-delivery-board", board);
         } catch (RuntimeException invalid) {

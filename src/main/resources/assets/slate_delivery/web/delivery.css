@@ -52,6 +52,8 @@ footer { flex: none; display: grid; gap: 7px; padding-top: 6px }
 #server-route:hover { background: var(--card); }
 #board-tabs, .board-filters { display: flex; flex: none; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
 #board-tabs button, .board-filters button { padding: 5px 8px; font-size: 11px; min-height: 26px; font-weight: 600; }
+#board-tabs { flex-wrap: nowrap; }
+#board-tabs button { flex: 1 1 auto; min-width: 0; padding-inline: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #board-tabs button[aria-pressed=true], .board-filters button[aria-pressed=true] { color: var(--accent-ink); background: var(--accent); }
 #board-page { padding-top: 5px; }
 #board-notice { color: var(--muted); font-size: 12px; padding: 4px 0; overflow-wrap: anywhere; }
@@ -73,6 +75,7 @@ footer { flex: none; display: grid; gap: 7px; padding-top: 6px }
 .board-type { font-weight: 650; }
 .board-pair, .board-claim { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
 #board-page.board-detail { display: grid; align-content: start; gap: 9px; padding-top: 9px; }
+.board-activity-heading { margin: 0; overflow-wrap: anywhere; }
 .board-detail-heading { display: grid; gap: 6px; min-width: 0; }
 .board-detail-heading h2 { margin: 0; font-size: 18px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .board-author { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; }

@@ -10,7 +10,7 @@
     "client": ["com.gaigen.slatedelivery.client.DeliveryClientPlatform"],
     "pocket_slate:phone_apps": ["com.gaigen.slatedelivery.client.DeliveryApp"]
   },
-  "mixins": ["slate_delivery.launcher.mixins.json"],
+  "mixins": ["slate_delivery.launcher.mixins.json", "slate_delivery.coin_inventory.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.14",
     "fabric-api": ">=0.116.12",

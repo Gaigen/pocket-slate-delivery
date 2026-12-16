@@ -38,6 +38,7 @@
 
   let frame, labels, state, selection;
   let offerCount = 0;
+  let activityCount = 0;
   const deliveryTile = '.phl-app[data-open="addon:slate_delivery:delivery"]';
 
   function paintOfferBadges() {
@@ -45,7 +46,8 @@
       const icon = tile.querySelector('.phl-icon');
       if (!icon) continue;
       let badge = icon.querySelector('.slate-delivery-offer-badge');
-      if (!offerCount) {
+      const total = offerCount + activityCount;
+      if (!total) {
         badge?.remove();
         continue;
       }
@@ -55,9 +57,9 @@
         badge.setAttribute('role', 'status');
         icon.append(badge);
       }
-      const count = String(offerCount);
+      const count = String(total);
       if (badge.textContent !== count) badge.textContent = count;
-      const caption = labels?.lang?.startsWith('ru') ? 'Предложения' : 'Offers';
+      const caption = labels?.lang?.startsWith('ru') ? 'Новые события' : 'New updates';
       badge.setAttribute('aria-label', `${caption}: ${count}`);
     }
   }
@@ -106,6 +108,7 @@
     if (!labels || !state?.stage || !frame?.contentWindow.slateDeliveryRender) return;
     frame.contentWindow.slateDeliveryRender(labels, palette(), state);
     if (!selection?.opened || screen.hasAttribute('data-slate-delivery')) return;
+    if (selection.fromBank) window.dispatchEvent(new Event('slate-delivery-will-resume'));
     selection.pageWasInert = selection.page?.inert;
     if (selection.page) selection.page.inert = true;
     selection.homeWasHidden = home.hidden;
@@ -158,6 +161,8 @@
 
   window.slateDeliveryOpenMessages = (source, number) => frame?.contentWindow === source && selection?.opened
     && window.slateMessengerOpenThread?.(number) === true;
+  window.slateDeliveryOpenReceipt = (source, id) => frame?.contentWindow === source && selection?.opened
+    && window.slateBankOpenDeliveryReceipt?.(id) === true;
 
   window.addEventListener('slate-delivery-board', ({ detail }) => {
     if (selection?.opened) frame?.contentWindow.slateDeliveryBoardUpdate?.(detail);
@@ -167,6 +172,10 @@
   });
   window.addEventListener('slate-delivery-offers', ({ detail }) => {
     offerCount = Number.isSafeInteger(detail) ? Math.max(0, detail) : 0;
+    paintOfferBadges();
+  });
+  window.addEventListener('slate-delivery-activity-count', ({ detail }) => {
+    activityCount = Number.isSafeInteger(detail) ? Math.max(0, detail) : 0;
     paintOfferBadges();
   });
   window.addEventListener('phone-scroll', event => {
@@ -179,12 +188,10 @@
     event.stopImmediatePropagation();
   }, true);
 
-  window.addEventListener('slate-delivery-open', event => {
-    if (event.detail !== 'slate_delivery:delivery' || !window.inlayQuery && !window.retroConsoleQuery) return;
-    event.preventDefault();
-    if (selection) return;
+  function open(fromBank = false) {
+    if (selection) return false;
     prepare();
-    const current = { focus: document.activeElement, page: screen.querySelector('.phl-page:not([hidden])') };
+    const current = { focus: document.activeElement, page: screen.querySelector('.phl-page:not([hidden])'), fromBank };
     selection = current;
     query('open').then(reply => {
       if (selection !== current) return;
@@ -192,7 +199,15 @@
       current.opened = true;
       boot(reply);
     });
+    return true;
+  }
+
+  window.addEventListener('slate-delivery-open', event => {
+    if (event.detail !== 'slate_delivery:delivery' || !window.inlayQuery && !window.retroConsoleQuery) return;
+    event.preventDefault();
+    open();
   });
+  window.slateDeliveryResumeFromReceipt = () => selection?.fromBank === true || open(true);
 
   window.addEventListener('slate-delivery-state', ({ detail }) => {
     if (!detail?.stage) return;
@@ -215,6 +230,7 @@
     if (event.detail === 'slate_messenger:phone' || event.detail === 'slate_messenger:messages') close(false);
   }, true);
   window.addEventListener('slate-messenger-will-show', () => close(false));
+  window.addEventListener('slate-bank-will-show', () => close(false));
   home.addEventListener('click', () => close(false), true);
   new MutationObserver(render).observe(launcher, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
   new MutationObserver(records => {

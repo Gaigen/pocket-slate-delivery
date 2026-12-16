@@ -12,6 +12,9 @@ logoFile="assets/slate_delivery/textures/gui/delivery.png"
 [[mixins]]
 config="slate_delivery.launcher.mixins.json"
 
+[[mixins]]
+config="slate_delivery.coin_inventory.mixins.json"
+
 [[dependencies.slate_delivery]]
 modId="minecraft"
 type="required"

@@ -19,9 +19,17 @@ Open **Delivery → Board → New listing**. Choose **Delivery** to set a pickup
 
 The picker includes registered items from mods. Each side of a trade can specify up to one stack. Items selected from your inventory keep their properties, including enchantments and durability. Catalog requests match the standard item.
 
-Buyers can offer a stack from their inventory on a selling listing. The server reserves it until the seller accepts or declines it, the buyer withdraws it, or the listing closes. Collect goods, payments and refunds from **Pickups**. **History** shows up to 32 completed and cancelled listings per participant, including the agreed price after negotiation. The world archive keeps up to 512 records.
+Buyers can offer a stack from their inventory on a selling listing. The server reserves it until the seller accepts or declines it, the buyer withdraws it, or the listing closes. Collect goods, payments and refunds from **Pickups**. **History → Closed listings** shows up to 32 completed and cancelled listings per participant, including the agreed price after negotiation. The world archive keeps up to 512 closed listings.
 
-The Delivery icon counts pending offers on your listings. Open **Incoming offers** on the board to go straight to the listing that received an offer. With **Pocket Slate Messenger 0.1.1+** installed on the client and server, **Message author** opens a conversation from the listing.
+If the server also runs a compatible Pocket Slate Bank, choose **Bank coins** as the payment method or reward type. For **Selling**, set the quantity and the price per item. Matching inventory items are reserved at publication. Each buyer chooses how many to buy, and the seller is paid for that batch. Cancelling returns the unsold stock to **Pickups**. For **Delivery**, the courier receives the reserved reward after handing over the parcel.
+
+For **Buying**, enter the total quantity and the price per item, with up to two decimal places. For example, 1,000 planks at 0.05 coins each reserve 50 coins. Each seller can supply any quantity up to the number still wanted and the stock in their inventory. The seller gets paid for those items, the buyer collects them in **Pickups**, and the listing stays open for the remainder. Cancelling refunds the unused reserve. Payment works when the other player is offline.
+
+**Pickups** collects as much of a batch as fits in the inventory and keeps the remaining items for later. Non-stackable items such as swords go into separate slots. Stackable items use their normal stack sizes.
+
+**History → Activity** records each new purchase, sale, completed delivery and listing cancellation, including each partial fill. Open an entry to see its quantities and payment, collect its remaining pickups or open its receipt in a compatible Bank build. Past listings remain available under **Closed listings**.
+
+The Delivery icon counts pending offers on your listings and unread activity. Updates are saved while you are offline. Use **Mark all read** in Activity to clear its unread count. Open **Incoming offers** on the board to go straight to the listing that received an offer. With **Pocket Slate Messenger 0.1.1+** installed on the client and server, **Message author** opens a conversation from the listing.
 
 Couriers use the app to collect and hand over parcels within four blocks of each stop. The owner can cancel before pickup. After pickup, the owner can cancel once 30 minutes have elapsed. A courier can give up a route to return it to the board. A replacement parcel keeps the original pickup time and invalidates the previous parcel.
 
@@ -59,6 +67,12 @@ Find the Fabric JAR in `build/libs/` and the NeoForge JAR in `ports/neoforge/bui
 - **Доставка.** Автор задаёт точки выдачи и сдачи, выбирает груз и награду из инвентаря. Курьер берёт заказ, забирает опечатанную посылку у первой точки и сдаёт у второй. Получить посылку и сдать её можно в радиусе четырёх блоков. Груз появляется в «Выдаче» автора, награда — в «Выдаче» курьера. Потерянную посылку можно переоформить у первой точки. Предыдущая посылка после этого теряет силу.
 - **Куплю.** Автор указывает, какой предмет ищет и чем платит. Оплата резервируется сразу. Другой игрок может обменять требуемый предмет на оплату.
 - **Продам.** Автор резервирует предмет из инвентаря и указывает, какой предмет хочет получить взамен. При подтверждении обмена обе стороны получают предметы в раздел «Выдача».
+
+Если на сервере установлена совместимая сборка Pocket Slate Bank, в типе оплаты или награды можно выбрать **Монеты банка**. В объявлении «Продам» покупатель подтверждает сумму, а продавец получает монеты даже вне сети. В «Доставке» награда резервируется при публикации и выплачивается курьеру после сдачи посылки. Товар и груз попадают в «Выдачу» получателя. Встречные предложения используют предметы.
+
+В «Куплю» укажи общий объём и цену за один предмет с точностью до сотых монеты. Например, на 1000 досок по 0,05 монеты банк зарезервирует 50 монет. Разные продавцы могут сдавать их частями в пределах остатка заказа и своего инвентаря. Покупатель забирает каждую партию в «Выдаче», а при отмене получает назад неизрасходованные монеты.
+
+В «Продам» за монеты тоже можно задать объём и цену за штуку. Покупатели выкупают остаток частями. При отмене продавец забирает непроданный товар в «Выдаче». Из «Выдачи» можно забрать столько предметов, сколько помещается сейчас. Например, если у покупателя 100 мечей и 8 свободных слотов, он получит 8 мечей по одному в слот, а остальные 92 останутся в «Выдаче».
 
 Раздел «Мои заказы» показывает опубликованные и принятые объявления. При отмене автор забирает резерв через «Выдачу». До получения посылки автор может отменить доставку сразу. После выдачи сервер даёт курьеру 30 минут на доставку, прежде чем автор сможет отозвать груз. Курьер может отказаться в любой момент, чтобы заказ снова появился в ленте. Замена потерянной посылки сохраняет время первой выдачи. Если автор отменяет доставку по истечении срока, оставшаяся посылка становится недействительной.
 
