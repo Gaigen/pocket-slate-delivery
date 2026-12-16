@@ -3,6 +3,7 @@ name: Build and publish Delivery
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,11 +25,14 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
-      - name: Validate release tag
+      - name: Read build version
         shell: bash
         run: |
           version=$(sed -n 's/^mod_version=//p' gradle.properties)
-          test "$GITHUB_REF_NAME" = "v$version"
+          test -n "$version"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            test "$GITHUB_REF_NAME" = "v$version"
+          fi
           echo "DELIVERY_VERSION=$version" >> "$GITHUB_ENV"
       - name: Download official build dependencies
         shell: bash
@@ -51,19 +55,31 @@ jobs:
           inlay="$RUNNER_TEMP/dependencies/inlay-web/inlay-web-$INLAY_WEB+$MINECRAFT"
           ./gradlew --no-daemon build "-PphoneJar=$phone-fabric.jar" "-PinlayJar=$inlay-fabric.jar"
           ./gradlew --no-daemon -p ports/neoforge build "-PphoneJar=$phone-neoforge.jar" "-PinlayJar=$inlay-neoforge.jar"
+      - name: Collect Delivery JARs and checksums
+        shell: bash
+        run: |
+          mkdir delivery-build
+          cp "build/libs/slate-delivery-$DELIVERY_VERSION+$MINECRAFT-fabric.jar" \
+            "ports/neoforge/build/libs/slate-delivery-$DELIVERY_VERSION+$MINECRAFT-neoforge.jar" delivery-build/
+          (cd delivery-build && sha256sum *.jar > SHA256SUMS.txt)
+      - name: Upload Delivery build
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-slate-delivery-${{ env.DELIVERY_VERSION }}-${{ github.run_number }}
+          path: delivery-build/
+          if-no-files-found: error
       - name: Publish Delivery
+        if: github.event_name == 'push'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          fabric="build/libs/slate-delivery-$DELIVERY_VERSION+$MINECRAFT-fabric.jar"
-          neo="ports/neoforge/build/libs/slate-delivery-$DELIVERY_VERSION+$MINECRAFT-neoforge.jar"
-          sha256sum "$fabric" "$neo" | sed -E 's#(  ).*/#\1#' > SHA256SUMS.txt
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             test "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true
-            gh release upload "$GITHUB_REF_NAME" "$fabric" "$neo" SHA256SUMS.txt --clobber
+            gh release upload "$GITHUB_REF_NAME" delivery-build/*.jar delivery-build/SHA256SUMS.txt --clobber
             gh release edit "$GITHUB_REF_NAME" --draft=false
           else
-            gh release create "$GITHUB_REF_NAME" "$fabric" "$neo" SHA256SUMS.txt \
+            gh release create "$GITHUB_REF_NAME" delivery-build/*.jar delivery-build/SHA256SUMS.txt \
               --verify-tag --title "Pocket Slate Delivery $DELIVERY_VERSION" --notes-from-tag
           fi
