@@ -2,7 +2,7 @@
 
 Run a player marketplace from the Pocket Slate phone. Post pickup and drop-off jobs, trade vanilla and modded items, and manage each purchase from listing to pickup.
 
-[Download the build with Bank integration](https://github.com/Gaigen/pocket-slate-delivery/actions/runs/49930338119#artifacts) · [Install](#install) · [Set up Inlay Web](#set-up-inlay-web) · [Server setup](#server-setup) · [Add-on map](https://github.com/Gaigen/pocket-slate/blob/main/docs/add-ons/README.md#add-on-map)
+[Download Delivery 0.1.1](https://github.com/Gaigen/pocket-slate-delivery/releases/tag/v0.1.1) · [Install](#install) · [Set up Inlay Web](#set-up-inlay-web) · [Server setup](#server-setup) · [Add-on map](https://github.com/Gaigen/pocket-slate/blob/main/docs/add-ons/README.md#add-on-map)
 
 ![Delivery history in Minecraft showing separate batches with quantities and payments](docs/delivery.png)
 
@@ -23,7 +23,7 @@ Install the matching **Minecraft 1.21.1** Delivery build on the client and serve
 | Fabric | Fabric Loader 0.16.14+, Fabric API 0.116.12+ for Minecraft 1.21.1 |
 | NeoForge | NeoForge 21.1.215+ |
 
-The [first public release](https://github.com/Gaigen/pocket-slate-delivery/releases/tag/v0.1.0) includes player listings, parcel routes and item trades. For coin payments, per-batch history and linked Bank receipts, download the ZIP from [GitHub Actions](https://github.com/Gaigen/pocket-slate-delivery/actions/runs/49930338119#artifacts) and extract the JAR for your loader.
+Choose the Fabric or NeoForge JAR from [Delivery 0.1.1 on GitHub Releases](https://github.com/Gaigen/pocket-slate-delivery/releases/tag/v0.1.1). This release includes per-batch history. Install the separate Bank add-on to enable payments in coins and linked receipts.
 
 ### Set up Inlay Web
 
